@@ -1,5 +1,3 @@
-# Kapcsolók és dugaszolóaljzatok
-
 ## Kapcsolók magassága és elhelyezése
 
 ### Szabványos magasságok

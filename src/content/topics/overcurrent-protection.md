@@ -1,5 +1,3 @@
-# Túláramvédelem
-
 ## Alapfogalmak
 
 ### Megengedett áram

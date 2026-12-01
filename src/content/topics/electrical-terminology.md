@@ -1,5 +1,3 @@
-# Villamos szakfogalmak (Szótár)
-
 ## Hálózati és csatlakozási fogalmak
 
 | Fogalom | Meghatározás |

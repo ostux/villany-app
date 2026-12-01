@@ -65,8 +65,8 @@ A vezeték terhelhetősége függ a szerelési módtól és a hőelvezetési leh
 **Megengedett terhelés (A) és ajánlott kismegszakító:**
 
 | Keresztmetszet | A csoport | A csoport | B csoport | B csoport | C csoport | C csoport | Kismegszakító |
-| [mm²] | Cu | Al | Cu | Al | Cu | Al | [A] |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| ^[mm²] | Cu | Al | Cu | Al | Cu | Al | [A] |
 | 0,5 | 7 | – | 10 | – | 13 | – | – |
 | 0,75 | 10 | – | 13 | – | 16 | – | – |
 | 1 | 12 | – | 16 | – | 20 | – | 6 |

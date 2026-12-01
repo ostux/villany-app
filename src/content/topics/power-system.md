@@ -1,5 +1,3 @@
-# Villamosenergia-rendszer
-
 A **villamosenergia-rendszer** a villamos energia termelésének, továbbításának és elosztásának összessége.
 
 ## Miért terjedt el a villamos energia?

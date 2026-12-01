@@ -1,5 +1,3 @@
-# Földelés és érintésvédelem
-
 ## 1. Alapfogalmak
 
 ### Közvetlen érintés vs. Közvetett érintés

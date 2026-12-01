@@ -1,5 +1,3 @@
-# Általános és vezérelt fogyasztás
-
 ## A vezérelt fogyasztás célja
 
 A hálózat terhelésének időbeni kiegyenlítésére a nem folyamatos üzemű nagyobb fogyasztókat az áramszolgáltató **távvezérli**.

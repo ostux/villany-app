@@ -1,5 +1,3 @@
-# Épületvillamossági szerelési módok
-
 ## Követelmények
 
 A szerelési módtól megkívánjuk:

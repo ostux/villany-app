@@ -1,5 +1,3 @@
-# IP védettség
-
 Az **IP védettség** (Ingress Protection - behatolás elleni védelem) a villamos berendezések külső behatásokkal szembeni védelmét adja meg.
 
 ## IP kód felépítése

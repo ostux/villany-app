@@ -1,7 +1,5 @@
 > **Megjegyzés:** Ez az anyag előkövetelmény, de nem része a villanyszerelő elméleti vizsgának.
 
-# Villamos rendszerek rajzai
-
 ## Bevezetés
 
 A **villamos rajz** olyan szerkesztési dokumentáció, ami rajzjelekkel (grafikus formában, esetleg beágyazott szöveggel kiegészítve) ábrázolja az objektum alkotórészeit és a közöttük lévő kapcsolatot.

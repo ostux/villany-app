@@ -1,5 +1,3 @@
-# Erőművek
-
 Az **erőművek** villamos energiát állítanak elő különböző primer energiaforrásokból.
 
 ## Megújuló energiaforrások

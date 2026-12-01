@@ -1,5 +1,3 @@
-# Tűzeseti főkapcsoló
-
 ## Célja és funkciója
 
 A tűzeseti főkapcsoló célja: tűz esetén az építmény egészének vagy tűzszakaszának **villamos leválasztása**.

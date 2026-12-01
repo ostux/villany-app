@@ -1,7 +1,5 @@
 > **Megjegyzés:** Ez az anyag előkövetelmény, de nem része a villanyszerelő elméleti vizsgának.
 
-# Munkaerő-piaci ismeretek
-
 ## Munkavállaló adó és járulékok
 
 > Ez a rész a munkaerő-piaci ismeretekhez kapcsolódik, és segít megérteni a villanyszerelői munkavállalás pénzügyi vonatkozásait.

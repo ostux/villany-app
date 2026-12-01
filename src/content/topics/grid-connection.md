@@ -1,5 +1,3 @@
-# Hálózatra csatlakozás
-
 ## A csatlakozás célja és követelményei
 
 A hálózatra csatlakozás célja a fogyasztó **megfelelő minőségű villamosenergia-ellátásának** biztosítása.
@@ -16,7 +14,8 @@ A hálózatra csatlakozás célja a fogyasztó **megfelelő minőségű villamos
 - **Mérés:**
   - Nagy teljesítményű fogyasztóknál a **meddő energiát** is mérik
   - Lakossági fogyasztóknál csak a **hatásos villamos munkát**
-- **Szabványok:** MSZ 447:2019 és a VET (Villamos Energia Törvény)
+
+> **⚠️ SZABVÁNY:** A hálózatra csatlakozást az **MSZ 447:2019** szabvány és a **VET (Villamos Energia Törvény)** szabályozza.
 
 ## Csatlakozó vezeték
 

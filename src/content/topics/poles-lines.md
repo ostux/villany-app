@@ -1,5 +1,3 @@
-# Oszlopok és vezetékek
-
 A szabadvezetékes elosztóhálózatok alapvető elemei az **oszlopok** (vezetéktartók) és a **vezetékek**.
 
 ## Oszlopok (vezetéktartók)

@@ -1,5 +1,3 @@
-# Elsősegélynyújtás villamos baleset esetén
-
 ## Műszaki mentés
 
 **Műszaki mentésnek** nevezzük azt a folyamatot, amely során az első feladat a sérültnek az áramkörből való kiszabadítása.

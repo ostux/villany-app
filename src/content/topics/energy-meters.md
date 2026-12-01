@@ -1,5 +1,3 @@
-# Fogyasztásmérők
-
 ## Mérés követelményei
 
 Pontos, hiteles mérés kell a szerződés szerinti elszámoláshoz.

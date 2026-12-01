@@ -404,6 +404,132 @@ const cheatSheetData = {
         "Mindig az adott pozícióra szabva, lényegre törően"
       ]
     }
+  ],
+  "building-electrical": [
+    {
+      title: "Hálózatra csatlakozás",
+      items: [
+        "Névleges feszültség: **230 V ±10%** (hosszabb távon)",
+        "Csatlakozó vezeték feszültségesése: **max. 1%**",
+        "Új csatlakozó vezeték: min. **16 mm²** keresztmetszet",
+        "Egyfázisú csatlakozás: első túláramvédelmi eszköz min. **32 A**",
+        "TN rendszer: csillagpont földelve, PEN vezető a hálózatban",
+        "Független zárlati áram: $I_z = \\frac{U_0}{Z_{L-PEN}}$"
+      ]
+    },
+    {
+      title: "Fogyasztásmérők",
+      items: [
+        "Típusok: **analóg** (forgótárcsás), **elektronikus**, **smart** mérő",
+        "Mérőóra magassága: **max. 180 cm** padló felett",
+        "Hálózati engedélyestől bérelt eszköz",
+        "Smart mérő: távleolvasás, valós idejű fogyasztás-követés",
+        "Áramváltós mérés: nagy teljesítményű fogyasztóknál (pl. 100-400 A)"
+      ]
+    },
+    {
+      title: "Tűzeseti főkapcsoló",
+      items: [
+        "Célja: villamosenergia gyors lekapcsolása tűz esetén",
+        "Elhelyezés: **bejárat közelében, szabadon hozzáférhető**",
+        "Minimum magasság: 80 cm, maximum: 180 cm",
+        "**Piros színű** felirat: \"Tűzeseti főkapcsoló\"",
+        "Társasházban: minden lépcsőházban, közös helyiségekben"
+      ]
+    },
+    {
+      title: "Fogyasztási típusok",
+      items: [
+        "**Általános fogyasztás:** állandó tarifa, bármikor használható",
+        "**Vezérelt fogyasztás:** kedvezményes árú, éjszaka vagy adott időszakban (bojler, hőtárolós kályha)",
+        "Vezérlés módja: **hangfrekvenciás jeladó** a hálózaton",
+        "Külön mérőóra vagy két számlálóval"
+      ]
+    },
+    {
+      title: "Lakás elosztótábla",
+      items: [
+        "Elhelyezés: **mérő után**, bejárat közelében",
+        "Tartalma: kismegszakítók, AVK, kapcsolók, nulla-szorítók",
+        "**35 mm DIN sín** – moduláris felépítés (1 modul = 18 mm)",
+        "Feliratozott áramkörök (pl. \"Konyha\", \"Fürdő\", \"Világítás\")",
+        "Min. **1 db AVK** (30 mA) kötelező lakásban"
+      ]
+    },
+    {
+      title: "Épület villanyszerelés tervezése",
+      items: [
+        "Egyfázisú: 1×32 A = **7,36 kW** | Háromfázisú: 3×20 A = **13,8 kW**",
+        "Egyidejűségi tényező: $e = 0{,}2 + \\frac{0{,}8}{\\sqrt{n}}$",
+        "Feszültségesés: csatlakozó max. 1%, fővezetékek max. 1%, összesen **max. 2%**",
+        "Tipikus fogyasztók: világítás (1,5 mm²), dugalj (2,5 mm²), bojler (2,5 mm²), tűzhely (4-6 mm²)",
+        "Áramkörök: külön világításra, dugaljzatokra, nagy fogyasztókra"
+      ]
+    },
+    {
+      title: "Túláramvédelem (kismegszakító)",
+      items: [
+        "**Bimetál:** túlterhelés ellen (1,13×Iₙ: 1 óra, 1,45×Iₙ: max. 1 óra alatt kiold)",
+        "**Elektromágnes:** zárlat ellen (ms-ban kiold)",
+        "Kioldási jelleggörbék: **B (3-5×Iₙ)**, **C (5-10×Iₙ)**, **D (10-20×Iₙ)**",
+        "B: világítás, hosszú vezeték | C: normál (dugalj) | D: motorok",
+        "Szelektivitás: $I_{n,leágazás} \\leq \\frac{I_{n,betáp}}{1{,}6}$",
+        "Olvadóbiztosító (késes): nagyobb áramoknál, mérőváltós mérésnél"
+      ]
+    },
+    {
+      title: "Szerelési módok",
+      items: [
+        "**Mü I (vastag, merev):** szabadon, bilinccsel rögzítve",
+        "**Mü II (közepesen vastag):** vakolat alá, szabadon",
+        "**Mü III (vékony, hajlítható):** vakolat alá, leggyakoribb, 11-36 mm Ø",
+        "**MM falvezeték:** lapos kábel (NYM, NYY), pvc szigetelésű",
+        "**Vezetékcsatornás:** felülre szerelt műanyag/fém csatorna",
+        "**Kábeltálcás/létrás:** ipari, nagyobb keresztmetszetek, több kábel"
+      ]
+    },
+    {
+      title: "Kapcsolók és dugaszolóaljzatok",
+      items: [
+        "**101:** egysarkú | **102:** kétsarkú | **105:** csilláros (2 csoport) | **106:** váltó | **107:** keresztkapcsoló",
+        "Kapcsolók magassága: **140-150 cm**",
+        "Dugalj magassága: **40 cm** (normál), **140-150 cm** (nedves helyiség)",
+        "Vezetékszínek: **L1-L2-L3:** barna/fekete/szürke | **N:** kék | **PE:** sárga-zöld",
+        "Kötés: csak **elágazó dobozban** (Wago, sorkapocs, csavaros)",
+        "Ipari dugalj: 16 A, 32 A, 63 A (CEE csatlakozó, 3-5 pólusú)"
+      ]
+    },
+    {
+      title: "Fürdőszoba zónák",
+      items: [
+        "**0. zóna:** kád/zuhany belseje → IPX7, csak 12 V SELV",
+        "**1. zóna:** kád felett függőleges → IPX4 vagy IPX5 (zuhany), 30 mA AVK",
+        "**2. zóna:** 60 cm távolság 0. és 1. zónától → IPX4",
+        "**3. zóna (kívül):** normál IP2X, de 30 mA AVK ajánlott",
+        "Potenciálkiegyenlítés kötelező: fém csövek, kád, zuhany összekötése"
+      ]
+    },
+    {
+      title: "Speciális helyek",
+      items: [
+        "**Építési területek:** ideiglenes elosztó, 30 mA AVK, II. osztály, IP44",
+        "**Szabadtéri dugalj:** IP44, 30 mA AVK, 140-150 cm magasságban",
+        "**Garázsok:** jó megvilágítás, AVK, robbanásveszélyes zóna figyelése",
+        "**Padló-/mennyezetfűtés:** melegburkolat alá, szigetelt fűtőkábel/fólia",
+        "**Medencék:** 0-2. zóna, szigorú AVK, SELV feszültség, speciális szigetelés"
+      ]
+    },
+    {
+      title: "Főbb képletek és értékek",
+      items: [
+        "Vonali feszültség: $U_v = \\sqrt{3} \\cdot U_f \\approx 1{,}732 \\cdot 230 = 400 \\, \\text{V}$",
+        "Áram háromfázison: $I = \\frac{P}{\\sqrt{3} \\cdot U_v}$",
+        "Vezeték ellenállás: $R = \\rho \\cdot \\frac{2l}{A}$ (oda-vissza!)",
+        "Réz ρ = 0,0175 Ωmm²/m | Alumínium ρ = 0,028 Ωmm²/m",
+        "Szabványos keresztmetszetek: **1,5 – 2,5 – 4 – 6 – 10 – 16 – 25** mm²",
+        "Földelési ellenállás max: **10 Ω**"
+      ]
+    }
   ]
 };
 </script>

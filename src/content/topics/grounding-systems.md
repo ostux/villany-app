@@ -1,5 +1,3 @@
-# Földelési rendszerek
-
 ## Főföldelő sín (MET - Main Earthing Terminal)
 
 A **főföldelő sín** (MET) a villamos létesítmény központi földelési pontja, ahol a következő elemek kapcsolódnak:

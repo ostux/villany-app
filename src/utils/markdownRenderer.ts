@@ -93,17 +93,47 @@ marked.use({
     },
 
     table(token: any) {
-      // Render header
+      const thClass =
+        "border border-gray-700 p-1.5 px-2.5 bg-gray-800 font-bold";
+
+      // Render header: adjacent identical header cells (except the first
+      // column) are merged into one cell with colspan
       let header = "<tr>\n";
-      for (const cell of token.header) {
+      let i = 0;
+      while (i < token.header.length) {
+        const cell = token.header[i];
+        let span = 1;
+        if (i > 0) {
+          while (
+            i + span < token.header.length &&
+            token.header[i + span].text === cell.text
+          ) {
+            span++;
+          }
+        }
         const text = this.parser.parseInline(cell.tokens);
-        header += `<th class="border border-gray-800 p-1.5 px-2.5 text-left bg-gray-800 font-bold">${text}</th>\n`;
+        const colspan = span > 1 ? ` colspan="${span}"` : "";
+        const align = span > 1 ? "text-center" : "text-left";
+        header += `<th${colspan} class="${thClass} ${align}">${text}</th>\n`;
+        i += span;
       }
       header += "</tr>\n";
 
-      // Render body rows
+      // Render body rows. Rows whose first cell starts with "^" are
+      // additional header rows (e.g. units under the main header)
       let body = "";
       for (const row of token.rows) {
+        if (row[0]?.text.startsWith("^")) {
+          header += "<tr>\n";
+          row.forEach((cell: any, index: number) => {
+            const raw = index === 0 ? cell.text.slice(1).trim() : cell.text;
+            const text = marked.parseInline(raw) as string;
+            const align = index === 0 ? "text-left" : "text-center";
+            header += `<th class="${thClass} ${align} font-normal">${text}</th>\n`;
+          });
+          header += "</tr>\n";
+          continue;
+        }
         body += "<tr>\n";
         for (const cell of row) {
           const text = this.parser.parseInline(cell.tokens);

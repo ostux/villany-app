@@ -1,5 +1,3 @@
-# Épület villanyszerelés tervezése
-
 ## Fogyasztók teljesítményigénye
 
 Az áramkörök meghatározásához, a csatlakozóvezeték méretezéséhez és a védelmi/kapcsolókészülékek kiválasztásához pontosan ismerni kell a fogyasztók számát és teljesítményigényét.

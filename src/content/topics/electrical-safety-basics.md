@@ -1,5 +1,3 @@
-# A villamos áram élettani hatása
-
 Áramütés akkor következik be, ha az ember teste áramkörbe kerül, az emberi testen áram halad át.
 
 ## Az áramütés veszélyességét meghatározó tényezők

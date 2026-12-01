@@ -1,5 +1,3 @@
-# Áram-védőkapcsoló (AVK / RCD)
-
 ## Mi az áram-védőkapcsoló?
 
 Az **áram-védőkapcsoló** (AVK, angolul RCD - Residual Current Device) olyan védőeszköz, amely a **hibaáram** (maradványáram) alapján kapcsol ki.

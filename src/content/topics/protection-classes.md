@@ -1,5 +1,3 @@
-# Áramütés elleni védelmi osztályok
-
 Az áramütés elleni védelmi osztály azt mutatja meg, hogy az adott készülék milyen áramütés elleni védelmi móddal van ellátva, illetve milyen áramütés elleni védelmi módokhoz való csatlakozásra készült.
 
 ## Védelem típusok

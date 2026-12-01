@@ -1,5 +1,3 @@
-# Villanyszerelés 9 lépésben
-
 Süllyesztett védőcsöves szerelés (concealed, in-wall conduit wiring). A méretek jellemző értékek; ellenőrizd őket a tananyagoddal és az aktuális szabvánnyal (MSZ HD 60364).
 
 ## 1. Eszközök előkészítése

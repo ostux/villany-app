@@ -1,5 +1,3 @@
-# Lakás elosztótábla
-
 ## Elhelyezés és funkció
 
 A lakás elosztótábla a **mérőóra után**, lakáson belül a **bejárat közelében** helyezkedik el.
