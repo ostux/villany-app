@@ -37,9 +37,45 @@ function labelPos(r) {
   const mx = (r.x1 + r.x2) / 2
   const my = (r.y1 + r.y2) / 2
   if (r.vertical) {
-    return { x: mx + 26, y: my, anchor: 'start' }
+    return { x: mx + (r.kind === 'M' ? 30 : 26), y: my, anchor: 'start' }
   }
-  return { x: mx, y: my - 16, anchor: 'middle' }
+  return { x: mx, y: my - (r.kind === 'M' ? 24 : 16), anchor: 'middle' }
+}
+
+// Local-frame symbols (x axis along the element) for non-resistor parts:
+// 'L' = inductor (coil humps), 'C' = capacitor (two plates), 'M' = motor (circle with M)
+function elementLength(r) {
+  return Math.hypot(r.x2 - r.x1, r.y2 - r.y1)
+}
+
+function elementTransform(r) {
+  const angle = (Math.atan2(r.y2 - r.y1, r.x2 - r.x1) * 180) / Math.PI
+  return `translate(${r.x1},${r.y1}) rotate(${angle})`
+}
+
+function elementPath(r) {
+  const len = elementLength(r)
+  const mid = len / 2
+  if (r.kind === 'L') {
+    const bodyLen = Math.min(len * 0.64, 76)
+    const a = (len - bodyLen) / 2
+    const humps = 4
+    const w = bodyLen / humps
+    let d = `M 0,0 L ${a},0`
+    for (let i = 1; i <= humps; i++) {
+      d += ` A ${w / 2} ${w / 2} 0 0 1 ${a + i * w},0`
+    }
+    return d + ` L ${len},0`
+  }
+  if (r.kind === 'C') {
+    return `M 0,0 L ${mid - 5},0 M ${mid - 5},-14 L ${mid - 5},14 M ${mid + 5},-14 L ${mid + 5},14 M ${mid + 5},0 L ${len},0`
+  }
+  // 'M' motor
+  return `M 0,0 L ${mid - 16},0 M ${mid + 16},0 L ${len},0`
+}
+
+function sineSymbolPath(cx, cy) {
+  return `M ${cx - 10},${cy} C ${cx - 7},${cy - 11} ${cx - 3},${cy - 11} ${cx},${cy} S ${cx + 7},${cy + 11} ${cx + 10},${cy}`
 }
 </script>
 
@@ -71,11 +107,12 @@ function labelPos(r) {
         <circle :cx="circuit.source.x1" :cy="(circuit.source.y1 + circuit.source.y2) / 2" r="20" class="source-circle" />
         <!-- Vezeték a kör szélétől lefelé -->
         <line :x1="circuit.source.x1" :y1="(circuit.source.y1 + circuit.source.y2) / 2 + 20" :x2="circuit.source.x1" :y2="circuit.source.y2" class="source_line" />
+        <path v-if="circuit.source.ac" :d="sineSymbolPath(circuit.source.x1, (circuit.source.y1 + circuit.source.y2) / 2)" fill="none" class="source-plus" />
         <!-- Plusz jel (felső fele, a körön belül) -->
-        <line :x1="circuit.source.x1 - 5" :y1="(circuit.source.y1 + circuit.source.y2) / 2 - 8" :x2="circuit.source.x1 + 5" :y2="(circuit.source.y1 + circuit.source.y2) / 2 - 8" class="source-plus" />
-        <line :x1="circuit.source.x1" :y1="(circuit.source.y1 + circuit.source.y2) / 2 - 13" :x2="circuit.source.x1" :y2="(circuit.source.y1 + circuit.source.y2) / 2 - 3" class="source-plus" />
+        <line v-if="!circuit.source.ac" :x1="circuit.source.x1 - 5" :y1="(circuit.source.y1 + circuit.source.y2) / 2 - 8" :x2="circuit.source.x1 + 5" :y2="(circuit.source.y1 + circuit.source.y2) / 2 - 8" class="source-plus" />
+        <line v-if="!circuit.source.ac" :x1="circuit.source.x1" :y1="(circuit.source.y1 + circuit.source.y2) / 2 - 13" :x2="circuit.source.x1" :y2="(circuit.source.y1 + circuit.source.y2) / 2 - 3" class="source-plus" />
         <!-- Mínusz jel (alsó fele, a körön belül) -->
-        <line :x1="circuit.source.x1 - 5" :y1="(circuit.source.y1 + circuit.source.y2) / 2 + 8" :x2="circuit.source.x1 + 5" :y2="(circuit.source.y1 + circuit.source.y2) / 2 + 8" class="source-minus" />
+        <line v-if="!circuit.source.ac" :x1="circuit.source.x1 - 5" :y1="(circuit.source.y1 + circuit.source.y2) / 2 + 8" :x2="circuit.source.x1 + 5" :y2="(circuit.source.y1 + circuit.source.y2) / 2 + 8" class="source-minus" />
         <text :x="circuit.source.x1 + 28" :y="(circuit.source.y1 + circuit.source.y2) / 2 + 4" text-anchor="start" class="source-label">{{ circuit.source.label }}</text>
       </template>
       <template v-else>
@@ -86,11 +123,12 @@ function labelPos(r) {
         <circle :cx="(circuit.source.x1 + circuit.source.x2) / 2" :cy="circuit.source.y1" r="20" class="source-circle" />
         <!-- Vezeték a kör szélétől jobbra -->
         <line :x1="(circuit.source.x1 + circuit.source.x2) / 2 + 20" :y1="circuit.source.y1" :x2="circuit.source.x2" :y2="circuit.source.y1" class="source_line" />
+        <path v-if="circuit.source.ac" :d="sineSymbolPath((circuit.source.x1 + circuit.source.x2) / 2, circuit.source.y1)" fill="none" class="source-plus" />
         <!-- Plusz jel (bal oldal, a körön belül) -->
-        <line :x1="(circuit.source.x1 + circuit.source.x2) / 2 - 8" :y1="circuit.source.y1 - 5" :x2="(circuit.source.x1 + circuit.source.x2) / 2 - 8" :y2="circuit.source.y1 + 5" class="source-plus" />
-        <line :x1="(circuit.source.x1 + circuit.source.x2) / 2 - 13" :y1="circuit.source.y1" :x2="(circuit.source.x1 + circuit.source.x2) / 2 - 3" :y2="circuit.source.y1" class="source-plus" />
+        <line v-if="!circuit.source.ac" :x1="(circuit.source.x1 + circuit.source.x2) / 2 - 8" :y1="circuit.source.y1 - 5" :x2="(circuit.source.x1 + circuit.source.x2) / 2 - 8" :y2="circuit.source.y1 + 5" class="source-plus" />
+        <line v-if="!circuit.source.ac" :x1="(circuit.source.x1 + circuit.source.x2) / 2 - 13" :y1="circuit.source.y1" :x2="(circuit.source.x1 + circuit.source.x2) / 2 - 3" :y2="circuit.source.y1" class="source-plus" />
         <!-- Mínusz jel (jobb oldal, a körön belül) -->
-        <line :x1="(circuit.source.x1 + circuit.source.x2) / 2 + 3" :y1="circuit.source.y1" :x2="(circuit.source.x1 + circuit.source.x2) / 2 + 13" :y2="circuit.source.y1" class="source-minus" />
+        <line v-if="!circuit.source.ac" :x1="(circuit.source.x1 + circuit.source.x2) / 2 + 3" :y1="circuit.source.y1" :x2="(circuit.source.x1 + circuit.source.x2) / 2 + 13" :y2="circuit.source.y1" class="source-minus" />
         <text :x="(circuit.source.x1 + circuit.source.x2) / 2" :y="circuit.source.y1 - 28" text-anchor="middle" class="source-label">{{ circuit.source.label }}</text>
       </template>
     </g>
@@ -98,7 +136,14 @@ function labelPos(r) {
     <!-- Ellenállások -->
     <g class="resistors">
       <g v-for="r in circuit.resistors" :key="r.id">
-        <path :d="resistorPath(r.x1, r.y1, r.x2, r.y2)" class="resistor-path" />
+        <path v-if="!r.kind || r.kind === 'R'" :d="resistorPath(r.x1, r.y1, r.x2, r.y2)" class="resistor-path" />
+        <g v-else :transform="elementTransform(r)">
+          <path :d="elementPath(r)" class="resistor-path" />
+          <template v-if="r.kind === 'M'">
+            <circle :cx="elementLength(r) / 2" cy="0" r="16" class="resistor-path" />
+            <text :x="elementLength(r) / 2" y="5" text-anchor="middle" class="resistor-label" :transform="`rotate(${-Math.atan2(r.y2 - r.y1, r.x2 - r.x1) * 180 / Math.PI} ${elementLength(r) / 2} 0)`">M</text>
+          </template>
+        </g>
         <text
           :x="labelPos(r).x"
           :y="labelPos(r).y"

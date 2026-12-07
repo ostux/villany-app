@@ -12,7 +12,7 @@ A hálózatra csatlakozás célja a fogyasztó **megfelelő minőségű villamos
 
 - **Szerződés:** a fogyasztónak szerződést kell kötnie az áramszolgáltatóval (újabb nevén: **hálózati engedélyes**)
 - **Mérés:**
-  - Nagy teljesítményű fogyasztóknál a **meddő energiát** is mérik
+  - Nagy teljesítményű fogyasztóknál a **meddő energiát** is mérik (a meddő teljesítményről és a fázisjavításról lásd a *Váltakozó áramú elektrotechnika* témakört)
   - Lakossági fogyasztóknál csak a **hatásos villamos munkát**
 
 > **⚠️ SZABVÁNY:** A hálózatra csatlakozást az **MSZ 447:2019** szabvány és a **VET (Villamos Energia Törvény)** szabályozza.

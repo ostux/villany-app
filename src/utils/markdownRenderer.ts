@@ -157,7 +157,19 @@ ${body}      </tbody>
 
     code({ text, lang }: any) {
       if (lang === "formula") {
-        return `<div class="bg-slate-800 border-l-4 border-blue-400 p-2.5 px-3.5 font-serif text-lg md:text-xl font-semibold rounded my-3 overflow-x-auto">${text}</div>\n`;
+        // Lines containing LaTeX (backslash commands, sub/superscripts or $...$) go through KaTeX;
+        // plain-text lines are kept as they are.
+        const body = String(text)
+          .split("\n")
+          .map((line) => {
+            const trimmed = line.trim();
+            if (!trimmed) return "";
+            if (!/[\\_^$]/.test(trimmed)) return `<div>${trimmed}</div>`;
+            const tex = trimmed.replace(/^\$+|\$+$/g, "").trim();
+            return katex.renderToString(tex, { displayMode: true, throwOnError: false, strict: false });
+          })
+          .join("");
+        return `<div class="bg-slate-800 border-l-4 border-blue-400 p-2.5 px-3.5 font-serif text-lg md:text-xl font-semibold rounded my-3 overflow-x-auto">${body}</div>\n`;
       }
       if (lang === "example") {
         // Parse inline math in example blocks by processing the text with marked's inline parser

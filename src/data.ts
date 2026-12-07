@@ -65,6 +65,12 @@ export const CATEGORIES: Category[] = [
     title: "Épületvillamosság",
     description: "Gyakorlati épületvillanyszerelés, hálózatra csatlakozás, szerelési módok és berendezések",
     icon: "🏠"
+  },
+  {
+    id: "ac-electrotechnics",
+    title: "Váltakozó áramú elektrotechnika",
+    description: "Kondenzátor, mágneses tér, induktivitás, váltakozó áram, RLC körök, rezonancia, teljesítmények és fázisjavítás",
+    icon: "〰️"
   }
 ];
 
@@ -368,6 +374,83 @@ export const TOPICS: Topic[] = [
     summary: "Képletek összefoglaló: hálózati csatlakozás, földelés, teljesítmény, méretezés, túláramvédelem.",
     contentPath: "/src/content/topics/building-electrical-formulas.md",
     category: "building-electrical"
+  },
+  {
+    id: "capacitor-basics",
+    title: "Villamos tér és a kondenzátor",
+    summary: "Töltés, térerősség, kapacitás, síkkondenzátor, dielektrikum, kondenzátortípusok és rajzjelek.",
+    contentPath: "/src/content/topics/capacitor-basics.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "capacitor-circuits",
+    title: "Kondenzátorok kapcsolása, töltés és kisütés",
+    summary: "Soros és párhuzamos eredő kapacitás, feszültségmegoszlás, energia, RC időállandó, viselkedés egyenáramon.",
+    contentPath: "/src/content/topics/capacitor-circuits.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "magnetic-field",
+    title: "A mágneses tér",
+    summary: "Indukcióvonalak, gerjesztés, térerősség, indukció, fluxus, elektromágnes, erőhatás vezetőre, hiszterézis.",
+    contentPath: "/src/content/topics/magnetic-field.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "induction-inductance",
+    title: "Indukció és induktivitás",
+    summary: "Indukciótörvény, önindukció, tekercs induktivitása, kapcsolásuk, be- és kikapcsolás egyenáramú körben.",
+    contentPath: "/src/content/topics/induction-inductance.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "ac-basics",
+    title: "Váltakozó feszültség és áram",
+    summary: "Szinuszos jel jellemzői: csúcsérték, effektív érték, periódusidő, frekvencia, körfrekvencia, fázis, vektorábra.",
+    contentPath: "/src/content/topics/ac-basics.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "reactance-impedance",
+    title: "Tekercs és kondenzátor váltakozó áramon",
+    summary: "Fáziseltérés, induktív és kapacitív reaktancia, impedancia fogalma, meddő jelleg.",
+    contentPath: "/src/content/topics/reactance-impedance.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "rl-circuits",
+    title: "Soros és párhuzamos RL kapcsolás",
+    summary: "Szögfüggvények, impedancia háromszög, fázisszög, határfrekvencia, párhuzamos RL, valódi tekercs.",
+    contentPath: "/src/content/topics/rl-circuits.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "rc-circuits",
+    title: "Soros és párhuzamos RC kapcsolás",
+    summary: "RC tag impedanciája és fázisszöge a frekvencia függvényében, határfrekvencia, párhuzamos RC.",
+    contentPath: "/src/content/topics/rc-circuits.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "rlc-resonance",
+    title: "RLC körök és rezonancia",
+    summary: "Soros és párhuzamos RLC kör, feszültség- és áramrezonancia, Thomson-képlet, rezonanciakori túlfeszültség.",
+    contentPath: "/src/content/topics/rlc-resonance.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "ac-power",
+    title: "Teljesítmények váltakozó áramú körben",
+    summary: "Hatásos, meddő és látszólagos teljesítmény, teljesítmény háromszög, teljesítménytényező.",
+    contentPath: "/src/content/topics/ac-power.md",
+    category: "ac-electrotechnics"
+  },
+  {
+    id: "power-factor-correction",
+    title: "Fázisjavítás",
+    summary: "Miért káros a kis cos φ, a fázisjavító kondenzátor méretezése, központi és helyi kompenzálás.",
+    contentPath: "/src/content/topics/power-factor-correction.md",
+    category: "ac-electrotechnics"
   }
 ];
 
@@ -795,6 +878,66 @@ export const EXERCISES: Exercise[] = [
   { id: "e82", topic: "star-delta", question: "Csillag kapcsolásban R1=6Ω, R2=3Ω, R3=6Ω. Mekkora a delta kapcsolás R12 oldala? (Ω)", answer: 12, unit: "Ω", tolerance: 0.1, explanation: "Csillag→delta: R12 = R1 + R2 + (R1×R2)/R3 = 6 + 3 + (6×3)/6 = 6 + 3 + 3 = 12Ω." },
   { id: "e83", topic: "star-delta", question: "Csillag kapcsolásban R1=10Ω, R2=5Ω, R3=10Ω. Mekkora a delta kapcsolás R23 oldala? (Ω)", answer: 20, unit: "Ω", tolerance: 0.1, explanation: "Csillag→delta: R23 = R2 + R3 + (R2×R3)/R1 = 5 + 10 + (5×10)/10 = 5 + 10 + 5 = 20Ω." },
   { id: "e84", topic: "star-delta", question: "Delta kapcsolásban R12=12Ω, R23=6Ω, R31=12Ω. Mekkora a csillag kapcsolás R1 ága? (Ω, 1 tizedesre)", answer: 4.8, unit: "Ω", tolerance: 0.1, explanation: "Delta→csillag: R1 = (R12×R31)/(R12+R23+R31) = (12×12)/(12+6+12) = 144/30 = 4,8Ω." },
-  { id: "e85", topic: "star-delta", question: "Delta kapcsolásban R12=15Ω, R23=10Ω, R31=15Ω. Mekkora a csillag kapcsolás R2 ága? (Ω, 2 tizedesre)", answer: 3.75, unit: "Ω", tolerance: 0.05, explanation: "Delta→csillag: R2 = (R23×R12)/(R12+R23+R31) = (10×15)/(15+10+15) = 150/40 = 3,75Ω." }
+  { id: "e85", topic: "star-delta", question: "Delta kapcsolásban R12=15Ω, R23=10Ω, R31=15Ω. Mekkora a csillag kapcsolás R2 ága? (Ω, 2 tizedesre)", answer: 3.75, unit: "Ω", tolerance: 0.05, explanation: "Delta→csillag: R2 = (R23×R12)/(R12+R23+R31) = (10×15)/(15+10+15) = 150/40 = 3,75Ω." },
+  { id: "e86", topic: "capacitor-basics", question: "Egy kondenzátort 250 mA árammal 2 percig töltünk. Mekkora töltés kerül rá? (C)", answer: 30, unit: "C", tolerance: 1, explanation: "Q = I·t = 0,25 A · 120 s = 30 C." },
+  { id: "e87", topic: "capacitor-basics", question: "Két fémlemez távolsága 2 mm, közöttük 400 V feszültség van (homogén tér). Mekkora a villamos térerősség? (kV/m)", answer: 200, unit: "kV/m", tolerance: 1, explanation: "E = U/d = 400 / 0,002 = 200000 V/m = 200 kV/m." },
+  { id: "e88", topic: "capacitor-basics", question: "Egy kondenzátorra 22 V feszültségnél 2,2 mC töltés kerül. Mekkora a kapacitása? (µF)", answer: 100, unit: "µF", tolerance: 1, explanation: "C = Q/U = 2,2·10⁻³ / 22 = 1·10⁻⁴ F = 100 µF." },
+  { id: "e89", topic: "capacitor-basics", question: "Síkkondenzátor: fegyverzet felülete 50 cm², távolságuk 0,5 mm, a dielektrikum ε_r = 5. Mekkora a kapacitás? (pF, egészre kerekítve)", answer: 443, unit: "pF", tolerance: 2, explanation: "C = ε₀·ε_r·A/d = 8,86·10⁻¹² · 5 · 0,005 / 0,0005 = 443,0 pF ≈ 443 pF." },
+  { id: "e90", topic: "capacitor-circuits", question: "Három kondenzátor párhuzamosan: 10 µF, 22 µF és 47 µF. Mekkora az eredő kapacitás? (µF)", answer: 79, unit: "µF", tolerance: 1, explanation: "Párhuzamos kapcsolásnál a kapacitások összeadódnak: 10 + 22 + 47 = 79 µF." },
+  { id: "e91", topic: "capacitor-circuits", question: "Egy 10 µF-os és egy 40 µF-os kondenzátort sorba kötünk. Mekkora az eredő kapacitás? (µF)", answer: 8, unit: "µF", tolerance: 0.1, explanation: "Soros kapcsolás, replusz: C = C₁·C₂/(C₁+C₂) = 10·40/50 = 8 µF." },
+  { id: "e92", topic: "capacitor-circuits", question: "Egy 100 µF-os kondenzátor 400 V-ra van feltöltve. Mekkora a tárolt energia? (J)", answer: 8, unit: "J", tolerance: 0.1, explanation: "W = C·U²/2 = 10⁻⁴ · 400² / 2 = 8,0 J." },
+  { id: "e93", topic: "capacitor-circuits", question: "Egy 10 µF-os és egy 40 µF-os kondenzátor sorosan van kötve 100 V-ra. Mekkora feszültség esik a 10 µF-os kondenzátoron? (V)", answer: 80, unit: "V", tolerance: 1, explanation: "C_e = 8 µF, Q = C_e·U = 800 µC (mindkét kondenzátoron azonos). U₁ = Q/C₁ = 800/10 = 80 V. (A kisebb kapacitású kondenzátorra jut a nagyobb feszültség; U₂ = 20 V.)" },
+  { id: "e94", topic: "capacitor-circuits", question: "Egy 220 µF-os kondenzátort 47 kΩ-os ellenálláson át sütünk ki. Körülbelül mennyi idő múlva tekinthető kisütöttnek (5τ)? (s, 1 tizedesre)", answer: 51.7, unit: "s", tolerance: 0.2, explanation: "τ = R·C = 47 000 · 220·10⁻⁶ = 10,34 s. 5τ = 51,7 s." },
+  { id: "e95", topic: "magnetic-field", question: "Egy tekercs 500 menetes, 0,2 m hosszú, árama 0,4 A. Mekkora a mágneses térerősség a tekercsben? (A/m)", answer: 1000, unit: "A/m", tolerance: 1, explanation: "H = N·I/l = 500 · 0,4 / 0,2 = 1000 A/m." },
+  { id: "e96", topic: "magnetic-field", question: "Vasmagos tekercsben H = 1000 A/m, a vasmag μ_r = 400. Mekkora az indukció? (mT, 1 tizedesre)", answer: 502.7, unit: "mT", tolerance: 0.5, explanation: "B = μ₀·μ_r·H = 4π·10⁻⁷ · 400 · 1000 = 0,5027 T = 502,7 mT." },
+  { id: "e97", topic: "magnetic-field", question: "Egy 20 cm² keresztmetszetű vasmagban az indukció 0,5 T. Mekkora a fluxus? (mWb)", answer: 1, unit: "mWb", tolerance: 0.1, explanation: "Φ = B·A = 0,5 · 20·10⁻⁴ = 0,0010 Wb = 1,0 mWb." },
+  { id: "e98", topic: "magnetic-field", question: "Egy 0,25 m hosszú vezetőn 15 A áram folyik, merőleges 0,8 T-s mágneses térben. Mekkora erő hat rá? (N)", answer: 3, unit: "N", tolerance: 0.1, explanation: "F = B·I·l = 0,8 · 15 · 0,25 = 3,0 N." },
+  { id: "e99", topic: "induction-inductance", question: "Egy 0,5 m hosszú vezetőt 12 m/s sebességgel mozgatunk merőlegesen egy 0,8 T-s térben. Mekkora feszültség indukálódik? (V)", answer: 4.8, unit: "V", tolerance: 0.1, explanation: "U_i = B·l·v = 0,8 · 0,5 · 12 = 4,8 V." },
+  { id: "e100", topic: "induction-inductance", question: "Egy 0,2 H-s tekercsben az áram 5 ms alatt 3 A-rel változik. Mekkora az önindukciós feszültség? (V)", answer: 120, unit: "V", tolerance: 1, explanation: "U_i = L·ΔI/Δt = 0,2 · 3 / 0,005 = 120 V." },
+  { id: "e101", topic: "induction-inductance", question: "Egy szolenoid adatai: N = 100, l = 0,1 m, A = 4 cm², μ_r = 200. Mekkora az induktivitása? (mH, 1 tizedesre)", answer: 10.1, unit: "mH", tolerance: 0.2, explanation: "L = μ₀·μ_r·N²·A/l = 4π·10⁻⁷ · 200 · 100² · 4·10⁻⁴ / 0,1 = 10,05 mH ≈ 10,1 mH." },
+  { id: "e102", topic: "induction-inductance", question: "Egy valós tekercs induktivitása 2 H, ellenállása 40 Ω. Mekkora az időállandó? (ms)", answer: 50, unit: "ms", tolerance: 1, explanation: "τ = L/R = 2 / 40 = 0,05 s = 50 ms." },
+  { id: "e103", topic: "induction-inductance", question: "Két tekercs párhuzamosan: 30 mH és 60 mH (nincs csatolás). Mekkora az eredő induktivitás? (mH)", answer: 20, unit: "mH", tolerance: 1, explanation: "Replusz: L = 30·60/(30+60) = 20 mH." },
+  { id: "e104", topic: "induction-inductance", question: "Egy 0,5 H-s tekercsben 2 A áram folyik. Mekkora a mágneses energiája? (J)", answer: 1, unit: "J", tolerance: 0.1, explanation: "W = L·I²/2 = 0,5 · 2² / 2 = 1,0 J." },
+  { id: "e105", topic: "ac-basics", question: "Egy váltakozó feszültség frekvenciája 400 Hz. Mekkora a periódusideje? (ms)", answer: 2.5, unit: "ms", tolerance: 0.1, explanation: "T = 1/f = 1/400 = 0,0025 s = 2,5 ms." },
+  { id: "e106", topic: "ac-basics", question: "Mekkora a 400 V-os (effektív) vonali feszültség csúcsértéke? (V, egészre kerekítve)", answer: 566, unit: "V", tolerance: 1, explanation: "U_p = U_eff·√2 = 400 · 1,414 = 565,7 V ≈ 566 V." },
+  { id: "e107", topic: "ac-basics", question: "Egy szinuszos áram csúcsértéke 14,14 A. Mekkora az effektív értéke? (A)", answer: 10, unit: "A", tolerance: 0.1, explanation: "I_eff = I_p/√2 = 14,14/1,414 = 10,0 A ≈ 10 A." },
+  { id: "e108", topic: "ac-basics", question: "A 230 V / 50 Hz hálózati feszültség pillanatértéke mennyi a t = 1/300 s időpillanatban (a nulla átmenettől számítva)? (V, egészre kerekítve)", answer: 282, unit: "V", tolerance: 1, explanation: "U_p = 230·√2 = 325,27 V, ωt = 2π·50/300 = 60° = 1,047 rad. u = 325,27·sin 60° = 281,7 V ≈ 282 V." },
+  { id: "e109", topic: "ac-basics", question: "50 Hz-en az áram 2,5 ms-ot késik a feszültséghez képest. Mekkora a fáziseltérés? (°)", answer: 45, unit: "°", tolerance: 1, explanation: "T = 20 ms. φ = 360° · Δt/T = 360° · 2,5/20 = 45°." },
+  { id: "e110", topic: "ac-basics", question: "230 V-os hálózatra kötött 46 Ω-os fűtőellenállás teljesítménye? (W)", answer: 1150, unit: "W", tolerance: 1, explanation: "I = U/R = 5 A, P = U·I = 230 · 5 = 1150 W (ohmos fogyasztón a fázisszög 0)." },
+  { id: "e111", topic: "reactance-impedance", question: "Mekkora egy L = 50 mH-s tekercs induktív reaktanciája 50 Hz-en? (Ω, 1 tizedesre)", answer: 15.7, unit: "Ω", tolerance: 0.1, explanation: "X_L = 2π·f·L = 2π·50·0,05 = 15,71 Ω." },
+  { id: "e112", topic: "reactance-impedance", question: "Mekkora egy C = 10 µF-os kondenzátor kapacitív reaktanciája 50 Hz-en? (Ω, 1 tizedesre)", answer: 318.3, unit: "Ω", tolerance: 0.2, explanation: "X_C = 1/(2π·f·C) = 1/(2π·50·10⁻⁵) = 318,31 Ω." },
+  { id: "e113", topic: "reactance-impedance", question: "Egy ideális (ellenállás nélküli) 0,1 H-s tekercset 230 V / 50 Hz hálózatra kötünk. Mekkora áram folyik? (A, 2 tizedesre)", answer: 7.32, unit: "A", tolerance: 0.03, explanation: "X_L = 2π·50·0,1 = 31,42 Ω, I = U/X_L = 230/31,42 = 7,32 A. Az áram 90°-ot késik." },
+  { id: "e114", topic: "reactance-impedance", question: "Egy 4 µF-os kondenzátort 230 V / 50 Hz hálózatra kötünk. Mekkora áram folyik? (mA, egészre kerekítve)", answer: 289, unit: "mA", tolerance: 2, explanation: "X_C = 1/(2π·50·4·10⁻⁶) = 795,8 Ω, I = U/X_C = 289,0 mA. Az áram 90°-ot siet." },
+  { id: "e115", topic: "reactance-impedance", question: "Milyen frekvencián lesz egy 100 mH-s tekercs reaktanciája 100 Ω? (Hz, 1 tizedesre)", answer: 159.2, unit: "Hz", tolerance: 0.3, explanation: "X_L = 2π·f·L ⇒ f = X_L/(2π·L) = 100/(2π·0,1) = 159,15 Hz." },
+  { id: "e116", topic: "reactance-impedance", question: "Mekkora egy 100 nF-os kondenzátor reaktanciája 1 kHz-en? (Ω, egészre kerekítve)", answer: 1592, unit: "Ω", tolerance: 2, explanation: "X_C = 1/(2π·1000·10⁻⁷) = 1591,5 Ω ≈ 1592 Ω." },
+  { id: "e117", topic: "rl-circuits", question: "Soros RL kör: R = 100 Ω, L = 100 mH, f = 1 kHz. Mekkora az impedancia? (Ω, egészre kerekítve)", answer: 636, unit: "Ω", tolerance: 2, explanation: "X_L = 2π·1000·0,1 = 628,3 Ω. Z = √(R² + X_L²) = √(100² + 628²) = 636,2 Ω." },
+  { id: "e118", topic: "rl-circuits", question: "Ugyanennek a soros RL körnek (R = 100 Ω, X_L = 628 Ω) mekkora a fázisszöge? (°, 1 tizedesre)", answer: 80.95, unit: "°", tolerance: 0.2, explanation: "tg φ = X_L/R = 628/100 = 6,28 ⇒ φ = 80,95°. Az áram késik a feszültséghez képest." },
+  { id: "e119", topic: "rl-circuits", question: "Soros RL kör: R = 60 Ω, X_L = 80 Ω, U = 230 V. Mekkora feszültség esik a tekercsen? (V)", answer: 184, unit: "V", tolerance: 1, explanation: "Z = √(60² + 80²) = 100 Ω, I = 230/100 = 2,3 A. U_L = I·X_L = 2,3·80 = 184 V. (U_R = 138 V, √(138²+184²) = 230 V.)" },
+  { id: "e120", topic: "rl-circuits", question: "Soros RL kör: R = 100 Ω, L = 100 mH. Mekkora a határfrekvencia? (Hz, 1 tizedesre)", answer: 159.2, unit: "Hz", tolerance: 0.3, explanation: "f_h = R/(2π·L) = 100/(2π·0,1) = 159,15 Hz. Itt X_L = R, φ = 45°." },
+  { id: "e121", topic: "rl-circuits", question: "Párhuzamos RL kör: R = 300 Ω, X_L = 400 Ω. Mekkora az eredő impedancia? (Ω)", answer: 240, unit: "Ω", tolerance: 1, explanation: "Z = R·X_L/√(R² + X_L²) = 300·400/500 = 240 Ω. (Mindig kisebb a kisebb tagnál: 240 < 300.)" },
+  { id: "e122", topic: "rl-circuits", question: "Párhuzamos RL kör: R = X_L = 100 Ω, U = 230 V. Mekkora az eredő (főági) áram? (A, 2 tizedesre)", answer: 3.25, unit: "A", tolerance: 0.03, explanation: "I_R = 2,3 A, I_L = 2,3 A, I = √(I_R² + I_L²) = 3,253 A ≈ 3,25 A (nem 4,6 A!)." },
+  { id: "e123", topic: "rl-circuits", question: "Egy tekercsen 12 V egyenfeszültségnél 60 mA, 12 V / 50 Hz váltakozó feszültségnél 15 mA áram folyik. Mekkora az induktivitása? (H, 2 tizedesre)", answer: 2.47, unit: "H", tolerance: 0.03, explanation: "R = 12/0,06 = 200 Ω (DC), Z = 12/0,015 = 800 Ω (AC). X_L = √(800² − 200²) = 774,6 Ω. L = X_L/(2π·50) = 2,466 H ≈ 2,47 H." },
+  { id: "e124", topic: "rc-circuits", question: "Soros RC kör: R = 1 kΩ, C = 10 nF, f = 1 kHz. Mekkora az impedancia? (kΩ, 2 tizedesre)", answer: 15.95, unit: "kΩ", tolerance: 0.03, explanation: "X_C = 1/(2π·1000·10⁻⁸) = 15,92 kΩ. Z = √(1² + 15,92²) = 15,95 kΩ." },
+  { id: "e125", topic: "rc-circuits", question: "Ugyanennek a soros RC körnek (R = 1 kΩ, C = 10 nF) mekkora a fázisszög nagysága 10 kHz-en? (°, 1 tizedesre)", answer: 57.9, unit: "°", tolerance: 0.3, explanation: "X_C = 1,592 kΩ. tg φ = X_C/R = 1,592 ⇒ |φ| = 57,86°. Az áram siet a feszültséghez képest." },
+  { id: "e126", topic: "rc-circuits", question: "Mekkora a határfrekvenciája egy R = 1 kΩ, C = 10 nF soros RC tagnak? (kHz, 2 tizedesre)", answer: 15.92, unit: "kHz", tolerance: 0.05, explanation: "f_h = 1/(2π·R·C) = 1/(2π·1000·10⁻⁸) = 15,92 kHz." },
+  { id: "e127", topic: "rc-circuits", question: "Párhuzamos RC kör: R = 1 kΩ, C = 1 µF, U = 230 V, f = 50 Hz. Mekkora az eredő áram? (mA, egészre kerekítve)", answer: 241, unit: "mA", tolerance: 2, explanation: "X_C = 3183 Ω. I_R = 230 mA, I_C = 230/3183 = 72,3 mA. I = √(I_R² + I_C²) = 241,1 mA." },
+  { id: "e128", topic: "rc-circuits", question: "Soros RC kör: R = 1 kΩ, C = 1 µF, U = 230 V, f = 50 Hz. Mekkora feszültség esik a kondenzátoron? (V, egészre kerekítve)", answer: 219, unit: "V", tolerance: 2, explanation: "X_C = 3183 Ω, Z = 3336 Ω, I = 230/3336 = 68,9 mA. U_C = I·X_C = 219 V. (U_R = 68,9 V, √(U_R² + U_C²) = 230 V.)" },
+  { id: "e129", topic: "rlc-resonance", question: "Mekkora a rezonanciafrekvencia, ha L = 1 mH és C = 3,3 nF? (kHz, 1 tizedesre)", answer: 87.6, unit: "kHz", tolerance: 0.2, explanation: "f₀ = 1/(2π√(L·C)) = 1/(2π·√(10⁻³·3,3·10⁻⁹)) = 87,61 kHz." },
+  { id: "e130", topic: "rlc-resonance", question: "Mekkora a rezonanciafrekvencia, ha L = 10 mH és C = 1 µF? (Hz, egészre kerekítve)", answer: 1592, unit: "Hz", tolerance: 2, explanation: "f₀ = 1/(2π√(0,01·10⁻⁶)) = 1591,5 Hz ≈ 1592 Hz." },
+  { id: "e131", topic: "rlc-resonance", question: "Soros RLC kör: R = 100 Ω, X_L = 628 Ω, X_C = 482 Ω. Mekkora az impedancia? (Ω, egészre kerekítve)", answer: 177, unit: "Ω", tolerance: 1, explanation: "Z = √(R² + (X_L − X_C)²) = √(100² + 146²) = 177,0 Ω ≈ 177 Ω." },
+  { id: "e132", topic: "rlc-resonance", question: "Soros rezgőkör rezonancián: R = 10 Ω, X_L = X_C = 100 Ω, a generátor 10 V. Mekkora feszültség esik a tekercsen? (V)", answer: 100, unit: "V", tolerance: 1, explanation: "Rezonancián Z = R = 10 Ω, I = U/R = 1 A. U_L = I·X_L = 1 · 100 = 100 V: a generátorfeszültség tízszerese (feszültségtúllendülés). U_C is ugyanennyi." },
+  { id: "e133", topic: "rlc-resonance", question: "Párhuzamos RLC kör: R = 100 Ω, X_L = 50 Ω, X_C = 100 Ω. Mekkora az eredő impedancia? (Ω, 1 tizedesre)", answer: 70.7, unit: "Ω", tolerance: 0.2, explanation: "Y = √(G² + (B_L − B_C)²) = √(0,01² + (0,02 − 0,01)²) = 0,01414 S. Z = 1/Y = 70,7 Ω." },
+  { id: "e134", topic: "rlc-resonance", question: "Mekkora induktivitás kell egy 10 µF-os kondenzátor mellé, hogy a rezonanciafrekvencia 50 Hz legyen? (H, 2 tizedesre)", answer: 1.01, unit: "H", tolerance: 0.02, explanation: "f₀ = 1/(2π√(LC)) ⇒ L = 1/((2π·f₀)²·C) = 1/(314,16²·10⁻⁵) = 1,013 H." },
+  { id: "e135", topic: "ac-power", question: "Egy villanymotor adatai: 230 V, 5,8 A, cos φ = 0,62. Mekkora a látszólagos teljesítménye? (VA)", answer: 1334, unit: "VA", tolerance: 1, explanation: "S = U·I = 230 · 5,8 = 1334 VA." },
+  { id: "e136", topic: "ac-power", question: "Ugyanennek a motornak (230 V, 5,8 A, cos φ = 0,62) mekkora a hatásos teljesítménye? (W, 1 tizedesre)", answer: 827.1, unit: "W", tolerance: 0.5, explanation: "P = S·cos φ = 1334 · 0,62 = 827,08 W." },
+  { id: "e137", topic: "ac-power", question: "Ugyanennek a motornak (S = 1334 VA, P = 827,08 W) mekkora a meddő teljesítménye? (VAr, egészre kerekítve)", answer: 1047, unit: "VAr", tolerance: 2, explanation: "Q = √(S² − P²) = √(1334² − 827,08²) = 1046,7 VAr ≈ 1047 VAr (vagy Q = S·sin φ, φ = 51,68°)." },
+  { id: "e138", topic: "ac-power", question: "Egy fogyasztó 230 V-on 7,5 A-t vesz fel, a wattmérő 1,2 kW-ot mutat. Mekkora a teljesítménytényező? (3 tizedesre)", answer: 0.696, unit: "", tolerance: 0.005, explanation: "S = 230 · 7,5 = 1725 VA. cos φ = P/S = 1200/1725 = 0,696." },
+  { id: "e139", topic: "ac-power", question: "Egy generátor hatásos teljesítménye 46 kW, meddő teljesítménye 34,5 kVAr. Mekkora a látszólagos teljesítménye? (kVA)", answer: 57.5, unit: "kVA", tolerance: 0.1, explanation: "S = √(P² + Q²) = √(46² + 34,5²) = 57,5 kVA. (cos φ = 46/57,5 = 0,8)" },
+  { id: "e140", topic: "ac-power", question: "Soros RL kör: R = 30 Ω, X_L = 40 Ω, U = 100 V. Mekkora a hatásos teljesítmény? (W)", answer: 120, unit: "W", tolerance: 1, explanation: "Z = 50 Ω, I = 2 A. P = I²·R = 4 · 30 = 120 W. (Q = I²·X_L = 160 VAr, S = 200 VA, cos φ = 0,6.)" },
+  { id: "e141", topic: "power-factor-correction", question: "Egy 5 kW hatásos teljesítményű fogyasztó cos φ-je 0,7. Mekkora párhuzamos kondenzátor kell a 230 V / 50 Hz hálózaton cos φ = 0,95-re javításhoz? (µF, egészre kerekítve)", answer: 208, unit: "µF", tolerance: 2, explanation: "tg φ₁ = 1,020, tg φ₂ = 0,3287. Q_C = 5000·(1,020 − 0,3287) = 3458 VAr. C = Q_C/(ω·U²) = 3458/(314,16·230²) = 208,1 µF ≈ 208 µF." },
+  { id: "e142", topic: "power-factor-correction", question: "Egy motor: 230 V, 4,8 A, cos φ = 0,62. Mekkora kondenzátor viszi cos φ = 1-re? (µF, 1 tizedesre)", answer: 52.1, unit: "µF", tolerance: 0.5, explanation: "S = 1104 VA, P = 684,5 W, Q = √(S² − P²) = 866,2 VAr. C = Q/(ω·U²) = 866,2/(314,16·230²) = 52,12 µF." },
+  { id: "e143", topic: "power-factor-correction", question: "Egy 5 kW-os fogyasztó cos φ-jét 0,7-ről 0,95-re javítjuk (230 V). Mekkora lesz a felvett áram a javítás után? (A, 1 tizedesre)", answer: 22.9, unit: "A", tolerance: 0.2, explanation: "I = P/(U·cos φ) = 5000/(230·0,95) = 22,88 A (a javítás előtt 5000/(230·0,7) = 31,1 A volt)." },
+  { id: "e144", topic: "power-factor-correction", question: "Egy 2 kW hatásos teljesítményű fogyasztó cos φ-jét 0,6-ról 0,9-re javítjuk. Mekkora meddő teljesítményt kell a kondenzátornak kompenzálnia? (VAr, egészre kerekítve)", answer: 1698, unit: "VAr", tolerance: 3, explanation: "Q_C = P·(tg φ₁ − tg φ₂) = 2000·(1,3333 − 0,4843) = 1698,0 VAr ≈ 1698 VAr." },
+  { id: "e145", topic: "power-factor-correction", question: "Hányszoros a vezetékveszteség cos φ = 0,7-nél ugyanakkora hatásos teljesítmény mellett, mint cos φ = 1-nél? (2 tizedesre)", answer: 2.04, unit: "", tolerance: 0.02, explanation: "I = P/(U·cos φ), a veszteség I²·R_v-vel arányos, ezért a viszony (1/0,7)² = 2,04." }
 ];
 

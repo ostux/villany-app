@@ -530,6 +530,114 @@ const cheatSheetData = {
         "Földelési ellenállás max: **10 Ω**"
       ]
     }
+  ],
+  "ac-electrotechnics": [
+    {
+      title: "Kondenzátor",
+      items: [
+        "Töltés: $Q = I \\cdot t$, kapacitás: $C = \\frac{Q}{U}$ (egysége: **farad**, F)",
+        "Síkkondenzátor: $C = \\varepsilon_0 \\varepsilon_r \\frac{A}{d}$, térerősség: $E = \\frac{U}{d}$",
+        "**Párhuzamos**: $C_e = C_1 + C_2 + \\dots$ (feszültség azonos)",
+        "**Soros**: $\\frac{1}{C_e} = \\frac{1}{C_1} + \\frac{1}{C_2}$ (töltés azonos, a kisebb C-n nagyobb a feszültség)",
+        "Energia: $W = \\frac{1}{2} C U^2$",
+        "Időállandó: $\\tau = R \\cdot C$, kb. **5τ** után lezajlott a töltés / kisütés",
+        "Egyenáramon feltöltés után **szakadás**; elektrolitkondenzátor **polaritásérzékeny**"
+      ]
+    },
+    {
+      title: "Mágneses tér",
+      items: [
+        "Indukció: $B$ [T], fluxus: $\\Phi = B \\cdot A$ [Wb], térerősség: $H$ [A/m]",
+        "Tekercs térerőssége: $H = \\frac{N \\cdot I}{l}$, anyagban: $B = \\mu_0 \\mu_r H$",
+        "Erőhatás vezetőre: $F = B \\cdot I \\cdot l$",
+        "Ferromágneses anyag: $\\mu_r$ száz-ezerszeres, **hiszterézis** (a hurok területe = veszteség)",
+        "Erővonalak **zárt görbék**, egyenes vezető körül koncentrikus körök"
+      ]
+    },
+    {
+      title: "Indukció, induktivitás",
+      items: [
+        "**Faraday**: $U_i = N \\frac{\\Delta \\Phi}{\\Delta t}$, mozgási indukció: $U = B \\cdot l \\cdot v$",
+        "**Lenz**: az indukált áram hatása akadályozza az őt létrehozó változást",
+        "Önindukció: $U_i = L \\frac{\\Delta I}{\\Delta t}$ (egysége: **henry**, H)",
+        "Szolenoid: $L = \\mu_0 \\mu_r \\frac{N^2 A}{l}$, a menetszám **négyzetével** arányos",
+        "Soros / párhuzamos tekercsek (csatolás nélkül) mint az ellenállások",
+        "Időállandó: $\\tau = \\frac{L}{R}$, energia: $W = \\frac{1}{2} L I^2$",
+        "Megszakításkor **feszültséglöket** → szabadonfutó dióda; örvényáram ellen **lemezelt** vasmag"
+      ]
+    },
+    {
+      title: "Váltakozó áram alapjai",
+      items: [
+        "$T = \\frac{1}{f}$, $\\omega = 2\\pi f$ (50 Hz → 20 ms, 314 rad/s)",
+        "$u = U_p \\sin(\\omega t + \\varphi)$, fáziseltérés: $\\varphi = 360^\\circ \\cdot \\frac{\\Delta t}{T}$",
+        "Effektív érték: $U_{eff} = \\frac{U_p}{\\sqrt{2}}$ (230 V → csúcs **325 V**)",
+        "Ohmos fogyasztón $u$ és $i$ **azonos fázisú**, $P = U \\cdot I$",
+        "A multiméter **effektív** értéket mutat, egy periódus átlaga **nulla**"
+      ]
+    },
+    {
+      title: "Reaktancia, impedancia",
+      items: [
+        "$X_L = 2\\pi f L$ (frekvenciával **nő**), $X_C = \\frac{1}{2\\pi f C}$ (frekvenciával **csökken**)",
+        "Tekercs: az áram **késik** 90°-ot; kondenzátor: az áram **siet** 90°-ot (**ELI the ICE man**)",
+        "Egyenáramon: $X_L = 0$ (rövidzár), $X_C \\to \\infty$ (szakadás)",
+        "Impedancia: $Z = \\sqrt{R^2 + X^2}$ [Ω], admittancia: $Y = \\frac{1}{Z}$ [S]",
+        "Ohm-törvény váltakozó áramon: $I = \\frac{U}{Z}$"
+      ]
+    },
+    {
+      title: "RL kör",
+      items: [
+        "**Soros**: $Z = \\sqrt{R^2 + X_L^2}$, $\\tan\\varphi = \\frac{X_L}{R}$, az áram **késik**",
+        "Feszültségek **vektorosan** adódnak: $U = \\sqrt{U_R^2 + U_L^2}$",
+        "Határfrekvencia: $f_h = \\frac{R}{2\\pi L}$ (itt $X_L = R$, $\\varphi = 45^\\circ$)",
+        "**Párhuzamos**: $Z = \\frac{R \\cdot X_L}{\\sqrt{R^2 + X_L^2}}$, $I = \\sqrt{I_R^2 + I_L^2}$",
+        "Valós tekercs = **R soros L**; R mérhető egyenárammal, $Z$ váltakozó árammal"
+      ]
+    },
+    {
+      title: "RC kör",
+      items: [
+        "**Soros**: $Z = \\sqrt{R^2 + X_C^2}$, $\\tan|\\varphi| = \\frac{X_C}{R}$, az áram **siet**",
+        "Határfrekvencia: $f_h = \\frac{1}{2\\pi R C}$ ($X_C = R$, $|\\varphi| = 45^\\circ$)",
+        "Magas $f$: $Z \\approx R$ (kondenzátor rövidzár); alacsony $f$: $Z \\approx X_C$",
+        "**Párhuzamos**: $I = \\sqrt{I_R^2 + I_C^2}$",
+        "Kimenet a C-n: **aluláteresztő**, kimenet az R-en: **felüláteresztő** szűrő"
+      ]
+    },
+    {
+      title: "Soros / párhuzamos RLC, rezonancia",
+      items: [
+        "**Soros**: $Z = \\sqrt{R^2 + (X_L - X_C)^2}$",
+        "Rezonancia: $X_L = X_C$ → **Thomson**: $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$",
+        "Soros rezonancián: $Z = R$ (**minimum**), $I$ **maximum**, $\\varphi = 0$, $U_L = U_C$ lehet a forrásnál **nagyobb**",
+        "$f < f_0$: kapacitív jelleg, $f > f_0$: induktív jelleg",
+        "Párhuzamos rezonancián: $Z$ **maximum**, főági áram **minimum** (áramrezonancia)"
+      ]
+    },
+    {
+      title: "Teljesítmények váltakozó áramon",
+      items: [
+        "Hatásos: $P = U I \\cos\\varphi$ [W], meddő: $Q = U I \\sin\\varphi$ [VAr], látszólagos: $S = U \\cdot I$ [VA]",
+        "Teljesítményháromszög: $S^2 = P^2 + Q^2$, $\\cos\\varphi = \\frac{P}{S}$",
+        "Ohmos: $Q = 0$, $\\cos\\varphi = 1$; ideális tekercs / kondenzátor: $P = 0$",
+        "Soros RL: $P = I^2 R$, $Q = I^2 X_L$",
+        "Lakossági mérő: csak **hatásos** energia (kWh), ipari fogyasztóknál **meddő** is",
+        "Wattmérő a **hatásos** teljesítményt méri"
+      ]
+    },
+    {
+      title: "Fázisjavítás",
+      items: [
+        "Cél: kisebb áram → kisebb **veszteség**; veszteség $\\sim \\frac{1}{\\cos^2\\varphi}$",
+        "Megoldás: **párhuzamos** (AC névleges) kondenzátor, a hatásos teljesítmény nem változik",
+        "$Q_C = P (\\tan\\varphi_1 - \\tan\\varphi_2)$, $C = \\frac{Q_C}{\\omega U^2}$",
+        "$I = \\frac{P}{U \\cos\\varphi}$ — javítás után a látszólagos teljesítmény és az áram csökken",
+        "**Túlkompenzálás** → kapacitív jelleg; **központi** vs. **egyedi** kompenzálás",
+        "Leválasztás után a kondenzátort **ki kell sütni**"
+      ]
+    }
   ]
 };
 </script>
@@ -612,8 +720,9 @@ import katex from 'katex';
 export default {
   methods: {
     renderFormula(text: string): string {
-      // Replace inline LaTeX with KaTeX rendering
-      return text.replace(/\$(.*?)\$/g, (_match, formula) => {
+      // Replace inline LaTeX with KaTeX rendering (and **bold** with <b>)
+      const withBold = text.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      return withBold.replace(/\$(.*?)\$/g, (_match, formula) => {
         try {
           return katex.renderToString(formula, {
             throwOnError: false,

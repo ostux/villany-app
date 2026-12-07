@@ -8,6 +8,8 @@ Pontos, hiteles mérés kell a szerződés szerinti elszámoláshoz.
   - $W = P \cdot t = U \cdot I \cdot \cos\varphi \cdot t$
 - **Ipari fogyasztóknál:** a **meddő** fogyasztást is mérik
 
+> A $P$, $Q$, $S$ teljesítmények és a $\cos\varphi$ jelentését a *Teljesítmények váltakozó áramú körben* lecke, a meddő fogyasztás csökkentését a *Fázisjavítás* lecke tárgyalja.
+
 ## Analóg (indukciós) fogyasztásmérő
 
 ### Működési elv

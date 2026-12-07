@@ -21,7 +21,7 @@ A berendezésnek azt a részét, amelyen a munka folyik, le kell választani az 
 - A **kikapcsolással** meg kell szakítani a feszültségmentesítendő berendezésrész üzemi áramát. Ha a kapcsolószerkezet önmagában teljesíti a leválasztás követelményét is, akkor ez önmagában leválasztásnak tekinthető.
 - A leválasztást **minden lehetséges betáplálási helyen** el kell végezni — oda kell figyelni a kétoldali betáplálásra, a csatlakozó generátoros üzemre és a visszatáplálás lehetőségére (pl. nagyteljesítményű szünetmentes áramellátás, UPS) is.
 - Épületvillamossági berendezésekben leválasztás helyett elegendő a hálózati engedélyes **fogyasztásmérő elé** felszerelt kismegszakítók kikapcsolása is, ha azokon a zárópecsétek sértetlenek.
-- Gondolni kell arra is, hogy a teljes körű leválasztás után egyes részek még **feltöltve maradhatnak** (pl. kondenzátorok, kábelek) — ezeket megfelelő eszközökkel **ki kell sütni**.
+- Gondolni kell arra is, hogy a teljes körű leválasztás után egyes részek még **feltöltve maradhatnak** (pl. kondenzátorok, kábelek) — ezeket megfelelő eszközökkel **ki kell sütni**. A kondenzátor kisülési ideje a $\tau = R \cdot C$ időállandóból becsülhető (kb. $5\tau$ után merül le; lásd *Kondenzátorok kapcsolása, töltés és kisütés*).
 
 ## 2. lépés: Visszakapcsolás elleni biztosítás
 

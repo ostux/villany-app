@@ -3,6 +3,10 @@ import { ref, reactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { TOPOLOGY_TYPES, generateCircuit } from '../circuits'
 import CircuitDiagram from './CircuitDiagram.vue'
+import FigurePanel from './figures/FigurePanel.vue'
+
+const dcTypes = TOPOLOGY_TYPES.filter(t => t.group !== 'ac')
+const acTypes = TOPOLOGY_TYPES.filter(t => t.group === 'ac')
 
 const route = useRoute()
 const router = useRouter()
@@ -64,8 +68,14 @@ function solvedCount() {
     <div class="flex items-center gap-2.5 mb-5 flex-wrap">
       <label for="type-select" class="font-semibold text-base">Kapcsolás típusa:</label>
       <select id="type-select" v-model="typeFilter" @change="newCircuit" class="px-2.5 py-2 rounded-lg border border-gray-800 text-base bg-gray-900 text-gray-100 min-w-[220px]">
-        <option value="all">Véletlen (összes típus)</option>
-        <option v-for="t in TOPOLOGY_TYPES" :key="t.id" :value="t.id">{{ t.title }}</option>
+        <optgroup label="Egyenáram (ellenállások)">
+          <option value="all">Véletlen egyenáramú</option>
+          <option v-for="t in dcTypes" :key="t.id" :value="t.id">{{ t.title }}</option>
+        </optgroup>
+        <optgroup label="Váltakozó áram / kondenzátor">
+          <option value="all-ac">Véletlen váltakozó áramú</option>
+          <option v-for="t in acTypes" :key="t.id" :value="t.id">{{ t.title }}</option>
+        </optgroup>
       </select>
       <button class="border border-gray-800 bg-gray-900 px-3.5 py-3 rounded-lg font-bold text-base cursor-pointer text-gray-100 hover:bg-gray-800" @click="newCircuit">🔄 Új áramkör</button>
       <span class="ml-auto bg-gray-800 border border-gray-700 px-3 py-1.5 rounded-full text-base font-semibold text-gray-400">Megoldva: {{ solvedCount() }} / {{ circuit.questions.length }}</span>
@@ -79,6 +89,10 @@ function solvedCount() {
 
       <div class="bg-gray-800 border border-gray-700 rounded-lg p-2 md:p-2.5 mb-5 flex justify-center">
         <CircuitDiagram :circuit="circuit" :key="circuit.id" />
+      </div>
+
+      <div v-if="circuit.figures?.length" class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3 mb-5">
+        <FigurePanel v-for="(f, i) in circuit.figures" :key="circuit.id + '-f' + i" :figure="f" />
       </div>
 
       <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3.5">

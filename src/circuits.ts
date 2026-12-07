@@ -1,3 +1,5 @@
+import { AC_TOPOLOGY_TYPES } from './acCircuits';
+
 // Circuit diagram (illustrated) problem generation
 // Topology templates: resistance networks with random values, calculated
 // node voltages/currents, and geometry needed for SVG rendering.
@@ -17,11 +19,15 @@ export interface CircuitResistor {
   x2: number;
   y2: number;
   vertical?: boolean;
+  // Element symbol: R (default), L (inductor), C (capacitor), M (motor)
+  kind?: 'R' | 'L' | 'C' | 'M';
 }
 
 export interface CircuitSource {
   label: string;
   value: number;
+  // Draw a sine symbol instead of +/- (AC source)
+  ac?: boolean;
   x1: number;
   y1: number;
   x2: number;
@@ -48,6 +54,26 @@ export interface CircuitQuestion {
   explanation: string;
 }
 
+export interface FigureVector {
+  label: string;
+  x: number;
+  y: number;
+  from?: { x: number; y: number };
+  color?: string;
+  dashed?: boolean;
+}
+
+// Helper figures shown next to the diagram (AC problems)
+export interface CircuitFigure {
+  kind: 'triangle' | 'phasor' | 'waveform';
+  title: string;
+  // Right triangle: base along x, height along y (negative = downwards)
+  triangle?: { base: number; height: number; baseLabel: string; heightLabel: string; hypLabel: string; angleLabel: string };
+  phasor?: { vectors: FigureVector[] };
+  // Phase shift of the second wave relative to the first, in degrees (positive = second leads)
+  waveform?: { shiftDeg: number; firstLabel: string; secondLabel: string };
+}
+
 export interface Circuit {
   id: string;
   typeId: string;
@@ -60,11 +86,13 @@ export interface Circuit {
   points: CircuitPoint[];
   viewBox: { w: number; h: number };
   questions: CircuitQuestion[];
+  figures?: CircuitFigure[];
 }
 
 export interface TopologyType {
   id: string;
   title: string;
+  group?: 'dc' | 'ac';
   generate: () => Omit<Circuit, 'id' | 'typeId'>;
 }
 
@@ -659,7 +687,7 @@ function shortCircuitTrapTopology(): Omit<Circuit, 'id' | 'typeId'> {
   };
 }
 
-export const TOPOLOGY_TYPES: TopologyType[] = [
+export const DC_TOPOLOGY_TYPES: TopologyType[] = [
   { id: 'series', title: 'Soros kapcsolás', generate: seriesTopology },
   { id: 'parallel', title: 'Párhuzamos kapcsolás', generate: parallelTopology },
   { id: 'parallel3', title: 'Háromágú párhuzamos', generate: parallel3Topology },
@@ -667,12 +695,17 @@ export const TOPOLOGY_TYPES: TopologyType[] = [
   { id: 'double-mixed', title: 'Kettős vegyes', generate: doubleMixedTopology },
   { id: 'short-circuit', title: 'Soros-párhuzamos', generate: shortCircuitTrapTopology },
   { id: 'divider', title: 'Feszültségosztó', generate: dividerTopology }
-];
+].map(t => ({ ...t, group: 'dc' as const }));
+
+export const TOPOLOGY_TYPES: TopologyType[] = [...DC_TOPOLOGY_TYPES, ...AC_TOPOLOGY_TYPES];
 
 export function generateCircuit(typeId?: string): Circuit {
-  const type = typeId && typeId !== 'all'
-    ? TOPOLOGY_TYPES.find(t => t.id === typeId)
-    : randChoice(TOPOLOGY_TYPES);
+  // 'all' = random DC circuit (original behaviour), 'all-ac' = random AC circuit
+  const type = typeId === 'all-ac'
+    ? randChoice(AC_TOPOLOGY_TYPES)
+    : typeId && typeId !== 'all'
+      ? TOPOLOGY_TYPES.find(t => t.id === typeId)
+      : randChoice(DC_TOPOLOGY_TYPES);
 
   if (!type) {
     throw new Error(`Unknown circuit type: ${typeId}`);

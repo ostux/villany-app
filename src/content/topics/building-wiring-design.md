@@ -57,7 +57,7 @@ Egyszerűsítve a **hatásos** teljesítményt vesszük figyelembe.
 
 ### Terhelhetőségre méretezés
 
-A **látszólagos** teljesítményt kell figyelembe venni, **cosφ = 0,7**-tel számolva (fázisjavítást figyelmen kívül hagyva).
+A **látszólagos** teljesítményt kell figyelembe venni, **cosφ = 0,7**-tel számolva (fázisjavítást figyelmen kívül hagyva). Ebből $S = P / \cos\varphi$, és az áram $I = S / U$ (lásd a *Teljesítmények váltakozó áramú körben* leckét).
 
 ## Lakásáramkörök kialakítása
 
